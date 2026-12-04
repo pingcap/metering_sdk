@@ -16,10 +16,10 @@ jobs:
     if: ${{ !startsWith(github.head_ref, 'renovate/') }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: check for go file changes
-        uses: getsentry/paths-filter@v2
+        uses: getsentry/paths-filter@4512585405083f25c027a35db413c2b3b9006d50 # v2.11.1
         id: changes
         with:
           token: ${{ github.token }}
@@ -31,7 +31,7 @@ jobs:
           TOKEN: ${{ secrets.GIT_ACTION_BOT }}
         run: git config --global url."https://${TOKEN}@github.com/".insteadOf "https://github.com/"
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: steps.changes.outputs.code-changes == 'true'
         with:
           path: |
@@ -43,9 +43,9 @@ jobs:
 
       - name: setup go
         if: steps.changes.outputs.code-changes == 'true'
-        uses: actions/setup-go@v4
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: "1.23.x"
+          go-version: "1.24.x"
         env:
           GOPRIVATE: "github.com/tidbcloud"
 
@@ -59,10 +59,10 @@ jobs:
     if: ${{ !startsWith(github.head_ref, 'renovate/') }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: check for go file changes
-        uses: getsentry/paths-filter@v2
+        uses: getsentry/paths-filter@4512585405083f25c027a35db413c2b3b9006d50 # v2.11.1
         id: changes
         with:
           token: ${{ github.token }}
@@ -74,7 +74,7 @@ jobs:
           TOKEN: ${{ secrets.GIT_ACTION_BOT }}
         run: git config --global url."https://${TOKEN}@github.com/".insteadOf "https://github.com/"
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: steps.changes.outputs.code-changes == 'true'
         with:
           path: |
@@ -86,9 +86,9 @@ jobs:
 
       - name: setup go
         if: steps.changes.outputs.code-changes == 'true'
-        uses: actions/setup-go@v4
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: "1.23.x"
+          go-version: "1.24.x"
         env:
           GOPRIVATE: "github.com/tidbcloud"
 
@@ -107,7 +107,7 @@ jobs:
       #     fail-on-error: 'true'
 
       - name: Code Coverage Summary Report
-        uses: irongut/CodeCoverageSummary@v1.2.0
+        uses: irongut/CodeCoverageSummary@51cc3a756ddcd398d447c044c02cb6aa83fdae95 # v1.3.0
         if: steps.changes.outputs.code-changes == 'true' && always()
         with:
           filename: ./coverage.xml
